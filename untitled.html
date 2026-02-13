@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Russian Rose 🌹☕</title>
+    <style>
+        :root {
+            --pink-bg: #ffafbd;
+            --card-red: #ff4b2b;
+            --dark-brown: #33211d;
+            --gold: #f1c40f;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* كارت الـ ARENA - تصميم القلب المضلع */
+        .header-card {
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 25px;
+            border: 5px solid white;
+            padding: 40px 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        /* رسم القلب المضلع (Polygon) زي الصورة بالظبط */
+        .arena-heart {
+            width: 190px;
+            height: 170px;
+            background: #d63031;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* شكل مضلع احترافي */
+            clip-path: polygon(
+                50% 100%, 0% 70%, 0% 35%, 20% 0%, 50% 30%, 80% 0%, 100% 35%, 100% 70%
+            );
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        .arena-text {
+            color: white;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* منطقة اللعبة باللون البني */
+        .game-container {
+            background-color: var(--dark-brown);
+            width: 100%;
+            max-width: 410px;
+            border-radius: 25px;
+            border: 4px solid var(--gold);
+            padding: 25px 15px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        #game-board {
+            width: 100%;
+            height: 400px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid #4d332e;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 38px;
+            cursor: pointer;
+            z-index: 5;
+            user-select: none;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        .love-label {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #ffafbd;
+            pointer-events: none;
+            z-index: 10;
+            text-transform: uppercase;
+        }
+
+        /* الهدية المخفية تماماً */
+        #gift-box {
+            display: none;
+            background: white;
+            color: #33211d;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 4px dashed var(--card-red);
+            box-shadow: 0 0 30px var(--gold);
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp { 
+            from { transform: scale(0.5); opacity: 0; } 
+            to { transform: scale(1); opacity: 1; } 
+        }
+
+        /* زينة المنزلق السفلي */
+        .slider-decoration {
+            width: 85%; height: 10px; background: var(--card-red);
+            border-radius: 10px; margin: 25px auto 5px; position: relative;
+        }
+        .slider-ball {
+            width: 28px; height: 28px; background: #ffafbd;
+            border-radius: 50%; position: absolute; top: -9px; left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-card">
+        <div class="arena-heart">
+            <span class="arena-text">ARENA</span>
+        </div>
+        <p style="color: white; margin-top: 25px; font-weight: bold; font-size: 1.2rem; letter-spacing: 1px;">My Duo Partner Forever 🎮</p>
+    </div>
+
+    <audio id="myAudio" loop>
+        <source src="nnn.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="game-container">
+        <h2 style="margin: 0; font-size: 22px; color: var(--gold);">🎮 Break the Bricks of Love!</h2>
+        <p style="font-size: 15px; color: #ffccbc; margin: 12px 0;">جمعي 10 ورود و 10 أكواب هوت شوكلت لتفعيل الهدية ☕🌹</p>
+        
+        <div style="font-size: 24px; font-weight: bold; margin-bottom: 15px; letter-spacing: 2px;">
+            🌹 : <span id="r-score">0</span> | ☕ : <span id="h-score">0</span>
+        </div>
+
+        <div id="game-board">
+            <div class="love-label">LOVE YOU 😍 BABY</div>
+        </div>
+
+        <div class="slider-decoration">
+            <div class="slider-ball"></div>
+        </div>
+    </div>
+
+    <div id="gift-box">
+        <h2 style="color: var(--card-red); margin: 0;">You Won My Heart! 🏆</h2>
+        <p style="font-weight: bold; margin: 10px 0;">Ты — моя королева (أنتِ ملكتي)</p>
+        <div style="background: #fff0f0; padding: 15px; border: 2px solid #ff4b2b; font-weight: bold; font-size: 22px; margin: 15px 0; color: var(--card-red);">
+            CODE: LOVE-2026-VIP
+        </div>
+        <button onclick="location.reload()" style="padding:12px 25px; border-radius:20px; border:none; background:var(--card-red); color:white; cursor:pointer; font-weight:bold; font-size: 16px;">إلعبي تاني ✨</button>
+    </div>
+
+    <script>
+        let rCount = 0;
+        let cCount = 0;
+        const board = document.getElementById('game-board');
+        const gift = document.getElementById('gift-box');
+        const audio = document.getElementById('myAudio');
+        let playing = false;
+
+        function spawn() {
+            if (rCount >= 10 && cCount >= 10) return;
+
+            const item = document.createElement('div');
+            const isRose = Math.random() > 0.5;
+            item.className = 'falling-item';
+            item.innerHTML = isRose ? '🌹' : '☕';
+            item.style.left = Math.random() * (board.offsetWidth - 50) + 'px';
+            item.style.top = '-70px';
+            
+            board.appendChild(item);
+
+            let pos = -70;
+            const speed = 2.5 + Math.random() * 2;
+
+            const fall = setInterval(() => {
+                pos += speed;
+                item.style.top = pos + 'px';
+
+                if (pos > board.offsetHeight) {
+                    clearInterval(fall);
+                    item.remove();
+                }
+            }, 20);
+
+            item.onclick = () => {
+                // تشغيل الأغنية فوراً مع أول كليك
+                if (!playing) {
+                    audio.play().catch(e => console.log("Music ready"));
+                    playing = true;
+                }
+
+                if (isRose) {
+                    rCount++;
+                    document.getElementById('r-score').innerText = rCount;
+                } else {
+                    cCount++;
+                    document.getElementById('h-score').innerText = cCount;
+                }
+                
+                item.style.transform = 'scale(0)';
+                item.style.transition = '0.2s cubic-bezier(0.6, -0.28, 0.735, 0.045)';
+                
+                setTimeout(() => {
+                    clearInterval(fall);
+                    if(item.parentNode) item.remove();
+                    
+                    if (rCount >= 10 && cCount >= 10) {
+                        gift.style.display = 'block';
+                        gift.scrollIntoView({ behavior: 'smooth' });
+                        fireworks();
+                    }
+                }, 150);
+            };
+        }
+
+        function fireworks() {
+            for(let i=0; i<50; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = '💖';
+                    h.style.position = 'fixed';
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.top = '110vh';
+                    h.style.fontSize = '2rem';
+                    h.style.transition = '5s ease-out';
+                    h.style.zIndex = '1000';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.style.top = '-10vh', 100);
+                }, i * 120);
+            }
+        }
+
+        setInterval(spawn, 850);
+    </script>
+</body>
+</html>
